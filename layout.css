@@ -516,7 +516,7 @@ footer {
 
 @media (max-width: 560px) {
   .catalog-grid { grid-template-columns: 1fr; }
-  .product-media { height: 210px; }
+  .product-media { aspect-ratio: 4 / 5; }
 }
 
 /* ===== KEYFRAMES ===== */

@@ -2,6 +2,23 @@
 
 const { useState: uS, useEffect: uE, useRef: uR } = React;
 
+const FEATURED_PRODUCTS = [
+  { name: 'BPC-157', code: 'VC-001', formula: 'RUO reference material', mass: '5 mg', price: '59.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_bpc-157_5-mg_suggested-59.png' },
+  { name: 'TB-500', code: 'VC-002', formula: 'RUO reference material', mass: '5 mg', price: '69.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_tb-500_5-mg_suggested-69.png' },
+  { name: 'GHK-Cu', code: 'VC-003', formula: 'RUO reference material', mass: '50 mg', price: '89.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png' },
+  { name: 'Semax', code: 'VC-010', formula: 'RUO reference material', mass: '10 mg', price: '49.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png' },
+  { name: 'Selank', code: 'VC-011', formula: 'RUO reference material', mass: '10 mg', price: '49.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_selank_10-mg_suggested-49.png' },
+  { name: 'MOTS-c', code: 'VC-012', formula: 'RUO reference material', mass: '10 mg', price: '79.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_mots-c_10-mg_suggested-79.png' },
+];
+
+function ProductImageFrame({ product, height = 200 }) {
+  return (
+    <div className="product-shot" style={{height,borderRadius:'var(--r-sm)'}}>
+      <img src={product.image} alt={`${product.name} vial`} loading="lazy"/>
+    </div>
+  );
+}
+
 /* ===== HERO ===== */
 function Hero() {
   return (
@@ -51,12 +68,12 @@ function FloatingCards() {
             <span className="badge badge-coa">COA</span>
           </div>
           <div style={{height:140,marginBottom:10}}>
-            <VialMock label="SEMAX" code="VC-014" mass="10 mg"/>
+            <ProductImageFrame product={FEATURED_PRODUCTS[3]} height={140}/>
           </div>
           <div style={{fontSize:13,fontWeight:500,marginBottom:2}}>SEMAX</div>
           <div style={{fontFamily:'var(--font-mono)',fontSize:10,color:'var(--fg-muted)',letterSpacing:'0.05em'}}>C₃₇H₅₁N₉O₁₀ · 10 mg</div>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:10,paddingTop:10,borderTop:'1px solid var(--line)'}}>
-            <span style={{fontFamily:'var(--font-mono)',fontSize:13,fontWeight:500}}>$148.00</span>
+            <span style={{fontFamily:'var(--font-mono)',fontSize:13,fontWeight:500}}>$49.00</span>
             <span style={{fontFamily:'var(--font-mono)',fontSize:10,color:'var(--ok)'}}>· IN STOCK</span>
           </div>
         </div>
@@ -217,14 +234,7 @@ function Features() {
 
 /* ===== PRODUCT PREVIEW ===== */
 function ProductPreview() {
-  const products = [
-    { name: 'SEMAX', code: 'VC-014', formula: 'C₃₇H₅₁N₉O₁₀', mass: '10 mg', price: '148.00', restricted: false, stock: true },
-    { name: 'SELANK', code: 'VC-021', formula: 'C₃₃H₅₇N₁₁O₉', mass: '5 mg', price: '92.00', restricted: false, stock: true },
-    { name: 'EPITALON', code: 'VC-008', formula: 'C₁₄H₂₂N₄O₉', mass: '20 mg', price: '74.00', restricted: false, stock: true },
-    { name: 'GHK-Cu', code: 'VC-031', formula: 'C₁₄H₂₄CuN₆O₄', mass: '50 mg', price: '120.00', restricted: false, stock: true },
-    { name: 'TB-500 (frag)', code: 'VC-042', formula: 'C₂₁₂H₃₅₀…', mass: '2 mg', price: '210.00', restricted: true, stock: true },
-    { name: 'PT-141', code: 'VC-055', formula: 'C₅₀H₆₈N₁₄O₁₀', mass: '10 mg', price: '188.00', restricted: true, stock: false },
-  ];
+  const products = FEATURED_PRODUCTS;
   return (
     <section className="section">
       <div className="container">
@@ -245,7 +255,7 @@ function ProductPreview() {
                   {p.restricted && <span className="badge badge-restricted">RESTRICTED</span>}
                 </div>
                 <div style={{height:200,marginBottom:14}}>
-                  <VialMock label={p.name} code={p.code} mass={p.mass}/>
+                  <ProductImageFrame product={p} height={200}/>
                 </div>
                 <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:6}}>
                   <h4>{p.name}</h4>

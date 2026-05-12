@@ -1,10 +1,18 @@
 /* cart.jsx + checkout.jsx combined view */
 const { useState: kS } = React;
 
+function MiniProductImage({ item }) {
+  return (
+    <div className="product-shot" style={{height:'100%',borderRadius:'var(--r-sm)'}}>
+      <img src={item.image} alt={`${item.name} vial`} loading="lazy"/>
+    </div>
+  );
+}
+
 function CartApp() {
   const [items, setItems] = kS([
-    { code:'VC-014', name:'SEMAX', mass:'10 mg', lot:'VC-014-A2604', price:148, qty:2, restricted:false },
-    { code:'VC-031', name:'GHK-Cu', mass:'50 mg', lot:'VC-031-A2603', price:120, qty:1, restricted:false },
+    { code:'VC-010', name:'Semax', mass:'10 mg', lot:'VC-010-A2604', price:49, qty:2, restricted:false, image:'assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png' },
+    { code:'VC-003', name:'GHK-Cu', mass:'50 mg', lot:'VC-003-A2603', price:89, qty:1, restricted:false, image:'assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png' },
   ]);
   const sub = items.reduce((s,i)=>s+i.price*i.qty,0);
   const ship = 24;
@@ -25,7 +33,7 @@ function CartApp() {
           </div>
           {items.map((it, idx) => (
             <div key={it.code} style={{display:'grid',gridTemplateColumns:'80px 1fr 100px 110px 110px 32px',padding:'18px 20px',borderBottom:idx<items.length-1?'1px solid var(--line)':'none',alignItems:'center',gap:14}}>
-              <div style={{width:60,height:80}}><VialMock label={it.name} code={it.code} mass={it.mass}/></div>
+              <div style={{width:60,height:80}}><MiniProductImage item={it}/></div>
               <div>
                 <div style={{fontSize:14,fontWeight:500,marginBottom:3}}>{it.name}</div>
                 <div className="mono" style={{fontSize:10,color:'var(--fg-muted)',letterSpacing:'0.04em',marginBottom:6}}>{it.code} · LOT {it.lot}</div>

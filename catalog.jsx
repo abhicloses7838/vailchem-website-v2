@@ -2,15 +2,41 @@
 const { useState: cS, useMemo: cM } = React;
 
 const PRODUCTS = [
-  { name: 'SEMAX', code: 'VC-014', formula: 'C₃₇H₅₁N₉O₁₀', mw: '813.91', mass: '10 mg', price: 49, stock: 24, restricted: false, family: 'Heptapeptide', image: 'assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png' },
-  { name: 'SELANK', code: 'VC-021', formula: 'C₃₃H₅₇N₁₁O₉', mw: '751.86', mass: '10 mg', price: 49, stock: 18, restricted: false, family: 'Heptapeptide', image: 'assets/vailchem-products/vailchem_selank_10-mg_suggested-49.png' },
-  { name: 'EPITALON', code: 'VC-008', formula: 'C₁₄H₂₂N₄O₉', mw: '390.36', mass: '10 mg', price: 49, stock: 41, restricted: false, family: 'Tetrapeptide', image: 'assets/vailchem-products/vailchem_epitalon_10-mg_suggested-49.png' },
-  { name: 'GHK-Cu', code: 'VC-031', formula: 'C₁₄H₂₄CuN₆O₄', mw: '403.93', mass: '50 mg', price: 89, stock: 12, restricted: false, family: 'Tripeptide complex', image: 'assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png' },
-  { name: 'TB-500', code: 'VC-042', formula: 'C₂₁₂H₃₅₀…', mw: '4963.4', mass: '5 mg', price: 69, stock: 6, restricted: true, family: 'Polypeptide', image: 'assets/vailchem-products/vailchem_tb-500_5-mg_suggested-69.png' },
-  { name: 'PT-141', code: 'VC-055', formula: 'C₅₀H₆₈N₁₄O₁₀', mw: '1025.18', mass: '10 mg', price: 59, stock: 0, restricted: true, family: 'Cyclic heptapeptide', image: 'assets/vailchem-products/vailchem_pt-141_10-mg_suggested-59.png' },
-  { name: 'KISSPEPTIN-10', code: 'VC-067', formula: 'C₆₃H₈₃N₁₇O₁₄', mw: '1302.45', mass: '10 mg', price: 109, stock: 9, restricted: true, family: 'Decapeptide', image: 'assets/vailchem-products/vailchem_kisspeptin-10_10-mg_suggested-109.png' },
-  { name: 'BPC-157', code: 'VC-073', formula: 'C₆₂H₉₈N₁₆O₂₂', mw: '1419.55', mass: '5 mg', price: 59, stock: 22, restricted: false, family: 'Pentadecapeptide', image: 'assets/vailchem-products/vailchem_bpc-157_5-mg_suggested-59.png' },
-  { name: 'MOTS-C', code: 'VC-088', formula: 'C₁₀₁H₁₅₂N₂₈O₂₂S₂', mw: '2174.6', mass: '10 mg', price: 79, stock: 31, restricted: true, family: 'Mitochondrial peptide', image: 'assets/vailchem-products/vailchem_mots-c_10-mg_suggested-79.png' },
+  { name: "BPC-157", code: "VC-001", formula: "RUO reference material", mw: "$35-95", mass: "5 mg", price: 59, stock: 9, restricted: false, family: "Reference peptide", marketRange: "$35-95", image: "assets/vailchem-products/vailchem_bpc-157_5-mg_suggested-59.png", type: "peptide" },
+  { name: "TB-500", code: "VC-002", formula: "RUO reference material", mw: "$40-110", mass: "5 mg", price: 69, stock: 16, restricted: false, family: "Reference peptide", marketRange: "$40-110", image: "assets/vailchem-products/vailchem_tb-500_5-mg_suggested-69.png", type: "peptide" },
+  { name: "GHK-Cu", code: "VC-003", formula: "RUO reference material", mw: "$45-140", mass: "50 mg", price: 89, stock: 23, restricted: false, family: "Reference peptide", marketRange: "$45-140", image: "assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png", type: "peptide" },
+  { name: "Ipamorelin", code: "VC-004", formula: "RUO reference material", mw: "$40-120", mass: "5 mg", price: 69, stock: 30, restricted: true, family: "Secretagogue", marketRange: "$40-120", image: "assets/vailchem-products/vailchem_ipamorelin_5-mg_suggested-69.png", type: "peptide" },
+  { name: "CJC-1295 No DAC", code: "VC-005", formula: "RUO reference material", mw: "$45-130", mass: "5 mg", price: 79, stock: 37, restricted: true, family: "Secretagogue", marketRange: "$45-130", image: "assets/vailchem-products/vailchem_cjc-1295-no-dac_5-mg_suggested-79.png", type: "peptide" },
+  { name: "CJC-1295 DAC", code: "VC-006", formula: "RUO reference material", mw: "$45-100", mass: "2 mg", price: 59, stock: 44, restricted: true, family: "Secretagogue", marketRange: "$45-100", image: "assets/vailchem-products/vailchem_cjc-1295-dac_2-mg_suggested-59.png", type: "peptide" },
+  { name: "CJC-1295 + Ipamorelin Blend", code: "VC-007", formula: "RUO reference material", mw: "$75-160", mass: "10 mg", price: 99, stock: 15, restricted: true, family: "Blend", marketRange: "$75-160", image: "assets/vailchem-products/vailchem_cjc-1295-plus-ipamorelin-blend_10-mg_suggested-99.png", type: "peptide" },
+  { name: "Sermorelin", code: "VC-008", formula: "RUO reference material", mw: "$40-90", mass: "5 mg", price: 59, stock: 22, restricted: true, family: "Secretagogue", marketRange: "$40-90", image: "assets/vailchem-products/vailchem_sermorelin_5-mg_suggested-59.png", type: "peptide" },
+  { name: "Sermorelin + Ipamorelin Blend", code: "VC-009", formula: "RUO reference material", mw: "$60-120", mass: "10 mg", price: 89, stock: 29, restricted: true, family: "Blend", marketRange: "$60-120", image: "assets/vailchem-products/vailchem_sermorelin-plus-ipamorelin-blend_10-mg_suggested-89.png", type: "peptide" },
+  { name: "Semax", code: "VC-010", formula: "RUO reference material", mw: "$25-110", mass: "10 mg", price: 49, stock: 36, restricted: false, family: "Neuropeptide", marketRange: "$25-110", image: "assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png", type: "peptide" },
+  { name: "Selank", code: "VC-011", formula: "RUO reference material", mw: "$25-110", mass: "10 mg", price: 49, stock: 43, restricted: false, family: "Neuropeptide", marketRange: "$25-110", image: "assets/vailchem-products/vailchem_selank_10-mg_suggested-49.png", type: "peptide" },
+  { name: "MOTS-c", code: "VC-012", formula: "RUO reference material", mw: "$50-140", mass: "10 mg", price: 79, stock: 14, restricted: false, family: "Metabolic peptide", marketRange: "$50-140", image: "assets/vailchem-products/vailchem_mots-c_10-mg_suggested-79.png", type: "peptide" },
+  { name: "KPV", code: "VC-013", formula: "RUO reference material", mw: "$40-140", mass: "10 mg", price: 69, stock: 21, restricted: false, family: "Reference peptide", marketRange: "$40-140", image: "assets/vailchem-products/vailchem_kpv_10-mg_suggested-69.png", type: "peptide" },
+  { name: "PT-141", code: "VC-014", formula: "RUO reference material", mw: "$40-120", mass: "10 mg", price: 59, stock: 28, restricted: false, family: "Research peptide", marketRange: "$40-120", image: "assets/vailchem-products/vailchem_pt-141_10-mg_suggested-59.png", type: "peptide" },
+  { name: "Epitalon", code: "VC-015", formula: "RUO reference material", mw: "$25-100", mass: "10 mg", price: 49, stock: 35, restricted: false, family: "Research peptide", marketRange: "$25-100", image: "assets/vailchem-products/vailchem_epitalon_10-mg_suggested-49.png", type: "peptide" },
+  { name: "DSIP", code: "VC-016", formula: "RUO reference material", mw: "$25-95", mass: "5 mg", price: 49, stock: 42, restricted: false, family: "Neuropeptide", marketRange: "$25-95", image: "assets/vailchem-products/vailchem_dsip_5-mg_suggested-49.png", type: "peptide" },
+  { name: "IGF-1 LR3", code: "VC-017", formula: "RUO reference material", mw: "$55-180", mass: "1 mg", price: 99, stock: 13, restricted: true, family: "Growth factor", marketRange: "$55-180", image: "assets/vailchem-products/vailchem_igf-1-lr3_1-mg_suggested-99.png", type: "peptide" },
+  { name: "Tesamorelin", code: "VC-018", formula: "RUO reference material", mw: "$35-140", mass: "5 mg", price: 69, stock: 20, restricted: true, family: "Secretagogue", marketRange: "$35-140", image: "assets/vailchem-products/vailchem_tesamorelin_5-mg_suggested-69.png", type: "peptide" },
+  { name: "Thymosin Alpha-1", code: "VC-019", formula: "RUO reference material", mw: "$60-170", mass: "10 mg", price: 99, stock: 27, restricted: false, family: "Research peptide", marketRange: "$60-170", image: "assets/vailchem-products/vailchem_thymosin-alpha-1_10-mg_suggested-99.png", type: "peptide" },
+  { name: "LL-37", code: "VC-020", formula: "RUO reference material", mw: "$60-120", mass: "5 mg", price: 79, stock: 34, restricted: false, family: "Reference peptide", marketRange: "$60-120", image: "assets/vailchem-products/vailchem_ll-37_5-mg_suggested-79.png", type: "peptide" },
+  { name: "PEG-MGF", code: "VC-021", formula: "RUO reference material", mw: "$45-90", mass: "2 mg", price: 59, stock: 41, restricted: false, family: "Growth factor", marketRange: "$45-90", image: "assets/vailchem-products/vailchem_peg-mgf_2-mg_suggested-59.png", type: "peptide" },
+  { name: "GHRP-2", code: "VC-022", formula: "RUO reference material", mw: "$20-60", mass: "5 mg", price: 39, stock: 12, restricted: true, family: "Secretagogue", marketRange: "$20-60", image: "assets/vailchem-products/vailchem_ghrp-2_5-mg_suggested-39.png", type: "peptide" },
+  { name: "GHRP-6", code: "VC-023", formula: "RUO reference material", mw: "$20-60", mass: "5 mg", price: 39, stock: 19, restricted: true, family: "Secretagogue", marketRange: "$20-60", image: "assets/vailchem-products/vailchem_ghrp-6_5-mg_suggested-39.png", type: "peptide" },
+  { name: "Hexarelin", code: "VC-024", formula: "RUO reference material", mw: "$20-50", mass: "2 mg", price: 35, stock: 26, restricted: true, family: "Secretagogue", marketRange: "$20-50", image: "assets/vailchem-products/vailchem_hexarelin_2-mg_suggested-35.png", type: "peptide" },
+  { name: "AOD-9604", code: "VC-025", formula: "RUO reference material", mw: "$45-80", mass: "5 mg", price: 59, stock: 33, restricted: false, family: "Reference peptide", marketRange: "$45-80", image: "assets/vailchem-products/vailchem_aod-9604_5-mg_suggested-59.png", type: "peptide" },
+  { name: "Kisspeptin-10", code: "VC-026", formula: "RUO reference material", mw: "$80-140", mass: "10 mg", price: 109, stock: 40, restricted: false, family: "Neuropeptide", marketRange: "$80-140", image: "assets/vailchem-products/vailchem_kisspeptin-10_10-mg_suggested-109.png", type: "peptide" },
+  { name: "Follistatin-344", code: "VC-027", formula: "RUO reference material", mw: "$120-180", mass: "1 mg", price: 149, stock: 11, restricted: true, family: "Growth factor", marketRange: "$120-180", image: "assets/vailchem-products/vailchem_follistatin-344_1-mg_suggested-149.png", type: "peptide" },
+  { name: "IGF-1 DES", code: "VC-028", formula: "RUO reference material", mw: "$50-100", mass: "1 mg", price: 69, stock: 18, restricted: true, family: "Growth factor", marketRange: "$50-100", image: "assets/vailchem-products/vailchem_igf-1-des_1-mg_suggested-69.png", type: "peptide" },
+  { name: "Melanotan II", code: "VC-029", formula: "RUO reference material", mw: "$35-90", mass: "10 mg", price: 59, stock: 25, restricted: true, family: "Metabolic peptide", marketRange: "$35-90", image: "assets/vailchem-products/vailchem_melanotan-ii_10-mg_suggested-59.png", type: "peptide" },
+  { name: "NAD+", code: "VC-030", formula: "RUO reference material", mw: "$45-120", mass: "100 mg-500 mg", price: 79, stock: 32, restricted: false, family: "Metabolic peptide", marketRange: "$45-120", image: "assets/vailchem-products/vailchem_nadplus_100-mg-500-mg_suggested-79.png", type: "peptide" },
+  { name: "Glow Stack", code: "VC-031", formula: "Curated RUO stack", mw: "$110-305", mass: "GHK-Cu 50 mg + TB-500 10 mg + BPC-157 10 mg", price: 169, stock: 11, restricted: true, family: "Popular stack", marketRange: "$110-305", image: "assets/vailchem-products/vailchem_glow-stack_suggested-169.png", type: "stack" },
+  { name: "Wolverine Stack", code: "VC-032", formula: "Curated RUO stack", mw: "$55-150", mass: "BPC-157 10 mg + TB-500 10 mg", price: 99, stock: 12, restricted: true, family: "Popular stack", marketRange: "$55-150", image: "assets/vailchem-products/vailchem_wolverine-stack_suggested-99.png", type: "stack" },
+  { name: "Neuro Stack", code: "VC-033", formula: "Curated RUO stack", mw: "$35-90", mass: "Semax 10 mg + Selank 10 mg", price: 69, stock: 13, restricted: true, family: "Popular stack", marketRange: "$35-90", image: "assets/vailchem-products/vailchem_neuro-stack_suggested-69.png", type: "stack" },
+  { name: "Longevity Stack", code: "VC-034", formula: "Curated RUO stack", mw: "$120-250", mass: "MOTS-c 10 mg + Epitalon 10 mg + NAD+", price: 179, stock: 14, restricted: true, family: "Popular stack", marketRange: "$120-250", image: "assets/vailchem-products/vailchem_longevity-stack_suggested-179.png", type: "stack" },
+  { name: "Recovery Stack", code: "VC-035", formula: "Curated RUO stack", mw: "$90-180", mass: "BPC-157 + TB-500 + KPV", price: 129, stock: 15, restricted: true, family: "Popular stack", marketRange: "$90-180", image: "assets/vailchem-products/vailchem_recovery-stack_suggested-129.png", type: "stack" },
 ];
 
 function ProductVisual({ product, small = false }) {
@@ -56,7 +82,7 @@ function CatalogApp() {
 
   const allFamilies = cM(() => [...new Set(PRODUCTS.map(p=>p.family))], []);
   const filtered = cM(() => PRODUCTS.filter(p => {
-    if (q && !(p.name.toLowerCase().includes(q.toLowerCase()) || p.code.toLowerCase().includes(q.toLowerCase()) || p.formula.toLowerCase().includes(q.toLowerCase()))) return false;
+    if (q && !(p.name.toLowerCase().includes(q.toLowerCase()) || p.code.toLowerCase().includes(q.toLowerCase()) || p.formula.toLowerCase().includes(q.toLowerCase()) || p.family.toLowerCase().includes(q.toLowerCase()))) return false;
     const anyFamily = Object.values(families).some(Boolean);
     if (anyFamily && !families[p.family]) return false;
     if (!showRestricted && p.restricted) return false;
@@ -74,7 +100,7 @@ function CatalogApp() {
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',gap:24,flexWrap:'wrap'}}>
             <div>
               <h2 style={{fontSize:36,marginBottom:8}}>Research materials</h2>
-              <p style={{fontSize:14,color:'var(--fg-muted)'}}>{filtered.length} of {PRODUCTS.length} peptides · all research use only · batch-traceable</p>
+              <p style={{fontSize:14,color:'var(--fg-muted)'}}>{filtered.length} of {PRODUCTS.length} products · all research use only · batch-traceable</p>
               <div className="trust-strip" aria-label="Catalog assurances">
                 <span className="trust-chip"><span className="badge-dot"></span>COA-linked lots</span>
                 <span className="trust-chip"><span className="badge-dot"></span>Cold-chain packaging</span>
@@ -148,7 +174,7 @@ function CatalogApp() {
                       <h4 style={{fontSize:14}}>{p.name}</h4>
                       <span style={{fontFamily:'var(--font-mono)',fontSize:13,fontWeight:500}}>${p.price}</span>
                     </div>
-                    <div className="product-code-line">{p.code} · {p.mass} · MW {p.mw}</div>
+                    <div className="product-code-line">{p.code} · {p.mass} · {p.marketRange || p.mw}</div>
                     <div className="card-action">
                       <span style={{color:p.stock>0?'var(--ok)':'var(--fg-muted)'}}>· {p.stock>0?`${p.stock} IN STOCK`:'BACKORDER'}</span>
                       <span>VIEW LOT →</span>
@@ -160,7 +186,7 @@ function CatalogApp() {
           ) : (
             <div style={{border:'1px solid var(--line)',borderRadius:'var(--r-md)',background:'var(--bg-elevated)',overflow:'hidden'}}>
               <div style={{display:'grid',gridTemplateColumns:'56px 1.4fr 1.6fr 100px 110px 100px 100px',padding:'10px 16px',borderBottom:'1px solid var(--line)',fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--fg-muted)'}}>
-                <div></div><div>Material</div><div>Formula · MW</div><div>Mass</div><div>Stock</div><div>Price</div><div></div>
+                <div></div><div>Material</div><div>Documentation · Range</div><div>Mass</div><div>Stock</div><div>Price</div><div></div>
               </div>
               {filtered.map((p, i) => (
                 <a key={p.code} href="product.html" style={{display:'grid',gridTemplateColumns:'56px 1.4fr 1.6fr 100px 110px 100px 100px',padding:'14px 16px',borderBottom:i<filtered.length-1?'1px solid var(--line)':'none',alignItems:'center',color:'var(--fg)',transition:'background 100ms'}}
@@ -174,7 +200,7 @@ function CatalogApp() {
                       {p.restricted && <span className="badge badge-restricted">R</span>}
                     </div>
                   </div>
-                  <div className="mono" style={{fontSize:11,color:'var(--fg-muted)'}}>{p.code} · {p.formula}<br/>MW {p.mw}</div>
+                  <div className="mono" style={{fontSize:11,color:'var(--fg-muted)'}}>{p.code} · {p.formula}<br/>{p.marketRange || p.mw} market range</div>
                   <div className="mono" style={{fontSize:12}}>{p.mass}</div>
                   <div className="mono" style={{fontSize:11,color:p.stock>0?'var(--ok)':'var(--fg-muted)'}}>{p.stock>0?`${p.stock} units`:'Backorder'}</div>
                   <div className="mono" style={{fontSize:13,fontWeight:500}}>${p.price}.00</div>

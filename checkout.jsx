@@ -1,10 +1,26 @@
 /* checkout.jsx */
 const { useState: chS } = React;
 
+const CHECKOUT_ITEMS = [
+  { code:'VC-010', name:'Semax', mass:'10 mg', lot:'VC-010-A2604', price:49, qty:2, image:'assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png' },
+  { code:'VC-003', name:'GHK-Cu', mass:'50 mg', lot:'VC-003-A2603', price:89, qty:1, image:'assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png' },
+];
+
+function MiniCheckoutImage({ item }) {
+  return (
+    <div className="product-shot" style={{height:'100%',borderRadius:'var(--r-sm)'}}>
+      <img src={item.image} alt={`${item.name} vial`} loading="lazy"/>
+    </div>
+  );
+}
+
 function CheckoutApp() {
   const [step, setStep] = chS(0);
   const [terms, setTerms] = chS(false);
   const [restAck, setRestAck] = chS(true);
+  const subtotal = CHECKOUT_ITEMS.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shipping = 24;
+  const total = subtotal + shipping;
 
   return (
     <div>
@@ -62,7 +78,7 @@ function CheckoutApp() {
               <div style={{fontSize:13}}>I accept the <a style={{textDecoration:'underline'}}>Terms of Sale</a>, <a style={{textDecoration:'underline'}}>Research Use Policy</a>, and confirm the shipping address is a verified research facility associated with my organization.</div>
             </label>
             <button className="btn btn-accent btn-lg" disabled={!terms||!restAck} style={{opacity:terms&&restAck?1:0.5,marginTop:8,alignSelf:'flex-start'}} onClick={()=>window.location.href='order.html'}>
-              Place order · $440.00 <Icon.arrow/>
+              Place order · ${total.toFixed(2)} <Icon.arrow/>
             </button>
           </Block>
         </div>
@@ -70,12 +86,9 @@ function CheckoutApp() {
         {/* Summary */}
         <div className="card" style={{padding:24,position:'sticky',top:80}}>
           <div className="eyebrow" style={{marginBottom:14}}>Order summary · 3 units</div>
-          {[
-            { code:'VC-014', name:'SEMAX', mass:'10 mg', lot:'VC-014-A2604', price:148, qty:2 },
-            { code:'VC-031', name:'GHK-Cu', mass:'50 mg', lot:'VC-031-A2603', price:120, qty:1 },
-          ].map(it => (
+          {CHECKOUT_ITEMS.map(it => (
             <div key={it.code} style={{display:'grid',gridTemplateColumns:'48px 1fr auto',gap:12,padding:'10px 0',borderBottom:'1px solid var(--line-faint)',alignItems:'center'}}>
-              <div style={{width:36,height:50}}><VialMock label={it.name} code={it.code} mass={it.mass}/></div>
+              <div style={{width:36,height:50}}><MiniCheckoutImage item={it}/></div>
               <div>
                 <div style={{fontSize:13,fontWeight:500}}>{it.name} <span style={{color:'var(--fg-muted)',fontWeight:400}}>×{it.qty}</span></div>
                 <div className="mono" style={{fontSize:10,color:'var(--fg-muted)'}}>{it.code} · {it.mass}</div>
@@ -84,9 +97,9 @@ function CheckoutApp() {
             </div>
           ))}
           <div style={{paddingTop:14,marginTop:8}}>
-            <Row2 l="Subtotal" v="$416.00"/>
-            <Row2 l="Bonded shipping" v="$24.00"/>
-            <div style={{borderTop:'1px solid var(--line)',marginTop:10,paddingTop:10}}><Row2 l="Total" v="$440.00" bold/></div>
+            <Row2 l="Subtotal" v={`$${subtotal.toFixed(2)}`}/>
+            <Row2 l="Bonded shipping" v={`$${shipping.toFixed(2)}`}/>
+            <div style={{borderTop:'1px solid var(--line)',marginTop:10,paddingTop:10}}><Row2 l="Total" v={`$${total.toFixed(2)}`} bold/></div>
           </div>
         </div>
       </div>
@@ -108,6 +121,26 @@ function Verification() {
     </div>
   );
 }
+
+const Row = ({ children }) => (
+  <div style={{display:'grid',gridTemplateColumns:`repeat(${React.Children.count(children)}, minmax(0, 1fr))`,gap:12}}>
+    {children}
+  </div>
+);
+
+const Field = ({ label, children }) => (
+  <label style={{display:'flex',flexDirection:'column',gap:6}}>
+    <span className="label">{label}</span>
+    {children}
+  </label>
+);
+
+const Row2 = ({l,v,bold}) => (
+  <div style={{display:'flex',justifyContent:'space-between',padding:'6px 0',fontSize:bold?16:13,fontWeight:bold?500:400}}>
+    <span style={{color:bold?'var(--fg)':'var(--fg-muted)'}}>{l}</span>
+    <span className="mono">{v}</span>
+  </div>
+);
 
 const Block = ({n, title, expanded, onToggle, disabled, children}) => (
   <div className="card" style={{padding:0,opacity:disabled?0.5:1,pointerEvents:disabled?'none':'auto'}}>

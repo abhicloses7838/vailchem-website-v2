@@ -1,9 +1,20 @@
 /* order.jsx — order detail */
+function OrderProductImage({ item }) {
+  return (
+    <div className="product-shot" style={{height:'100%',borderRadius:'var(--r-sm)'}}>
+      <img src={item.image} alt={`${item.name} vial`} loading="lazy"/>
+    </div>
+  );
+}
+
 function OrderApp() {
   const items = [
-    { code:'VC-014', name:'SEMAX', mass:'10 mg', lot:'VC-014-A2604', price:148, qty:2 },
-    { code:'VC-031', name:'GHK-Cu', mass:'50 mg', lot:'VC-031-A2603', price:120, qty:1 },
+    { code:'VC-010', name:'Semax', mass:'10 mg', lot:'VC-010-A2604', price:49, qty:2, image:'assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png' },
+    { code:'VC-003', name:'GHK-Cu', mass:'50 mg', lot:'VC-003-A2603', price:89, qty:1, image:'assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png' },
   ];
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shipping = 24;
+  const total = subtotal + shipping;
   return (
     <div>
       <Nav active="account" cartCount={0}/>
@@ -33,11 +44,11 @@ function OrderApp() {
           <div className="card" style={{padding:0,overflow:'hidden'}}>
             <div style={{padding:'16px 20px',borderBottom:'1px solid var(--line)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div className="eyebrow">Items · 3 units</div>
-              <span className="mono" style={{fontSize:11,color:'var(--fg-muted)'}}>$416.00 SUB</span>
+              <span className="mono" style={{fontSize:11,color:'var(--fg-muted)'}}>${subtotal.toFixed(2)} SUB</span>
             </div>
             {items.map((it, i) => (
               <div key={it.code} style={{display:'grid',gridTemplateColumns:'80px 1fr 100px 80px 100px',padding:'18px 20px',borderBottom:i<items.length-1?'1px solid var(--line)':'none',alignItems:'center',gap:14}}>
-                <div style={{width:60,height:80}}><VialMock label={it.name} code={it.code} mass={it.mass}/></div>
+                <div style={{width:60,height:80}}><OrderProductImage item={it}/></div>
                 <div>
                   <div style={{fontSize:14,fontWeight:500,marginBottom:3}}>{it.name}</div>
                   <div className="mono" style={{fontSize:10,color:'var(--fg-muted)',letterSpacing:'0.04em',marginBottom:8}}>{it.code} · LOT {it.lot}</div>
@@ -78,10 +89,10 @@ function OrderApp() {
         <div style={{display:'flex',flexDirection:'column',gap:16}}>
           <div className="card" style={{padding:24}}>
             <div className="eyebrow" style={{marginBottom:14}}>Summary</div>
-            <Row2 l="Subtotal" v="$416.00"/>
-            <Row2 l="Bonded shipping" v="$24.00"/>
+            <Row2 l="Subtotal" v={`$${subtotal.toFixed(2)}`}/>
+            <Row2 l="Bonded shipping" v={`$${shipping.toFixed(2)}`}/>
             <Row2 l="Documentation" v="Included"/>
-            <div style={{borderTop:'1px solid var(--line)',marginTop:10,paddingTop:10}}><Row2 l="Total" v="$440.00" bold/></div>
+            <div style={{borderTop:'1px solid var(--line)',marginTop:10,paddingTop:10}}><Row2 l="Total" v={`$${total.toFixed(2)}`} bold/></div>
           </div>
           <div className="card" style={{padding:20}}>
             <div className="eyebrow" style={{marginBottom:10}}>Ship to</div>

@@ -1,6 +1,21 @@
 /* product.jsx */
 const { useState: pS } = React;
 
+const PRODUCT_PAGE_ITEM = {
+  name: 'Semax',
+  code: 'VC-010',
+  mass: '10 mg',
+  image: 'assets/vailchem-products/vailchem_semax_10-mg_suggested-49.png',
+};
+
+function ProductShotFrame({ product, height = '100%' }) {
+  return (
+    <div className="product-shot" style={{height,borderRadius:'var(--r-sm)'}}>
+      <img src={product.image} alt={`${product.name} vial`} loading="lazy"/>
+    </div>
+  );
+}
+
 function ProductApp() {
   const [qty, setQty] = pS(1);
   const [tab, setTab] = pS('coa');
@@ -16,12 +31,12 @@ function ProductApp() {
         {/* Left: image + gallery */}
         <div>
           <div style={{height:540,marginBottom:12,background:'var(--bg-elevated)',border:'1px solid var(--line)',borderRadius:'var(--r-md)',padding:48}}>
-            <VialMock label="SEMAX" code="VC-014" mass="10 mg"/>
+            <ProductShotFrame product={PRODUCT_PAGE_ITEM}/>
           </div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:12}}>
             {[1,2,3,4].map(i => (
               <div key={i} style={{height:96,border:'1px solid '+(i===1?'var(--fg)':'var(--line)'),borderRadius:'var(--r-sm)',padding:12,cursor:'pointer',background:'var(--bg-elevated)'}}>
-                <VialMock label="SEMAX" code={`VC-014`} mass="10 mg"/>
+                <ProductShotFrame product={PRODUCT_PAGE_ITEM}/>
               </div>
             ))}
           </div>
@@ -209,17 +224,17 @@ function DocsTab() {
 
 function RelatedTab() {
   const rel = [
-    { name: 'SELANK', code: 'VC-021', mass: '5 mg', price: 92 },
-    { name: 'EPITALON', code: 'VC-008', mass: '20 mg', price: 74 },
-    { name: 'BPC-157 (ref)', code: 'VC-073', mass: '5 mg', price: 142 },
-    { name: 'GHK-Cu', code: 'VC-031', mass: '50 mg', price: 120 },
+    { name: 'Selank', code: 'VC-011', mass: '10 mg', price: 49, image: 'assets/vailchem-products/vailchem_selank_10-mg_suggested-49.png' },
+    { name: 'Epitalon', code: 'VC-015', mass: '10 mg', price: 49, image: 'assets/vailchem-products/vailchem_epitalon_10-mg_suggested-49.png' },
+    { name: 'BPC-157', code: 'VC-001', mass: '5 mg', price: 59, image: 'assets/vailchem-products/vailchem_bpc-157_5-mg_suggested-59.png' },
+    { name: 'GHK-Cu', code: 'VC-003', mass: '50 mg', price: 89, image: 'assets/vailchem-products/vailchem_ghk-cu_50-mg_suggested-89.png' },
   ];
   return (
     <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:14}}>
       {rel.map(p => (
         <a key={p.code} href="product.html" className="card card-hover" style={{padding:14,display:'block'}}>
           <div style={{display:'flex',gap:5,marginBottom:10}}><span className="badge badge-ruo">RESEARCH USE</span><span className="badge badge-coa">COA</span></div>
-          <div style={{height:160,marginBottom:10}}><VialMock label={p.name} code={p.code} mass={p.mass}/></div>
+          <div style={{height:160,marginBottom:10}}><ProductShotFrame product={p}/></div>
           <div style={{display:'flex',justifyContent:'space-between'}}>
             <h4 style={{fontSize:14}}>{p.name}</h4>
             <span className="mono" style={{fontSize:13,fontWeight:500}}>${p.price}</span>

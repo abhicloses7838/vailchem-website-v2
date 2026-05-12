@@ -11,9 +11,9 @@ const FEATURED_PRODUCTS = [
   { name: 'MOTS-c', code: 'VC-012', formula: 'RUO reference material', mass: '10 mg', price: '79.00', restricted: false, stock: true, image: 'assets/vailchem-products/vailchem_mots-c_10-mg_suggested-79.png' },
 ];
 
-function ProductImageFrame({ product, height = 200 }) {
+function ProductImageFrame({ product }) {
   return (
-    <div className="product-shot" style={{height,borderRadius:'var(--r-sm)'}}>
+    <div className="product-shot" style={{height:'100%',borderRadius:'var(--r-sm)'}}>
       <img src={product.image} alt={`${product.name} vial`} loading="lazy"/>
     </div>
   );
@@ -67,8 +67,8 @@ function FloatingCards() {
             <span className="badge badge-ruo">RESEARCH USE</span>
             <span className="badge badge-coa">COA</span>
           </div>
-          <div style={{height:140,marginBottom:10}}>
-            <ProductImageFrame product={FEATURED_PRODUCTS[3]} height={140}/>
+          <div className="product-media" style={{marginBottom:10}}>
+            <ProductImageFrame product={FEATURED_PRODUCTS[3]}/>
           </div>
           <div style={{fontSize:13,fontWeight:500,marginBottom:2}}>SEMAX</div>
           <div style={{fontFamily:'var(--font-mono)',fontSize:10,color:'var(--fg-muted)',letterSpacing:'0.05em'}}>C₃₇H₅₁N₉O₁₀ · 10 mg</div>
@@ -254,8 +254,8 @@ function ProductPreview() {
                   <span className="badge badge-coa">COA</span>
                   {p.restricted && <span className="badge badge-restricted">RESTRICTED</span>}
                 </div>
-                <div style={{height:200,marginBottom:14}}>
-                  <ProductImageFrame product={p} height={200}/>
+                <div className="product-media" style={{marginBottom:14}}>
+                  <ProductImageFrame product={p}/>
                 </div>
                 <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:6}}>
                   <h4>{p.name}</h4>
